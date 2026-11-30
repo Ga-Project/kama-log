@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { FIRING_FAQ, FIRING_HEADLINE, FIRING_ITEMS, FIRING_PATH, buildFiringJsonLd } from "../lib/firing-guide.mjs";
-import { GUIDE_PATH, jsonLdScript } from "../lib/guide.mjs";
+import { GUIDE_PATH, FAQ, jsonLdScript } from "../lib/guide.mjs";
 import { absoluteUrl } from "../lib/site.mjs";
 
 const abs = (p) => `https://example.test/kama-log${p}`;
@@ -18,6 +18,24 @@ test("項目の表と FAQ に欠けた文章がなく、重複もない", () => 
   for (const i of FIRING_ITEMS) assert.ok(i.name && i.what && i.tip);
   for (const f of FIRING_FAQ) assert.ok(f.q && f.a);
   assert.equal(new Set(FIRING_FAQ.map((f) => f.q)).size, FIRING_FAQ.length);
+});
+
+test("入門ガイドの FAQ と同じ質問文を使わない", () => {
+  const other = new Set(FAQ.map((f) => f.q));
+  for (const f of FIRING_FAQ) assert.ok(!other.has(f.q), f.q);
+});
+
+test("アプリの入力欄は経過時間なので、時刻という語を使わない", () => {
+  const all = read("../lib/firing-guide.mjs") + read("../app/guide/firing-log/page.tsx");
+  assert.ok(!all.includes("時刻"));
+});
+
+test("内部リンク先が実在する", () => {
+  const src = read("../app/guide/firing-log/page.tsx");
+  for (const m of src.matchAll(/href="(\/[^"]*)"/g)) {
+    const dir = m[1] === "/" ? "" : m[1].replace(/^\/|\/$/g, "");
+    assert.ok(existsSync(new URL(`../app/${dir}/page.tsx`, import.meta.url)), m[1]);
+  }
 });
 
 test("JSON-LD の FAQ は画面の FAQ と同じ問答", () => {
@@ -65,8 +83,8 @@ test("和文の途中の半角スペースが入らない書き方になって�
 
 test("安全・衛生・効能に関する語と、温度の断定値を含めない", () => {
   const all = read("../lib/firing-guide.mjs") + read("../app/guide/firing-log/page.tsx");
-  for (const w of ["安全", "衛生", "毒", "健康", "食品", "有害", "鉛", "溶出"]) {
+  for (const w of ["安全", "衛生", "毒", "健康", "食品", "有害", "鉛", "溶出", "必ず", "推奨", "危険", "最適"]) {
     assert.ok(!all.includes(w), w);
   }
-  assert.ok(!/\d{3,4}\s*℃/.test(all.replace(/何℃/g, "")), "温度の数値を断定しない");
+  assert.ok(!/[\d０-９,]{3,6}\s*(℃|度)/.test(all), "温度の数値を断定しない");
 });
