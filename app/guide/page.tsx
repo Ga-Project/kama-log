@@ -11,6 +11,7 @@ import {
   jsonLdScript,
 } from "../../lib/guide.mjs";
 import { TILE_PATH } from "../../lib/tile-guide.mjs";
+import { FIRING_PATH } from "../../lib/firing-guide.mjs";
 import Disclaimer from "../components/Disclaimer";
 
 const TITLE = "テストピースと窯焼きの記録のつけ方 — 自作釉薬を再現するために";
@@ -43,6 +44,8 @@ export default function GuidePage() {
         <p className="guide__lead">
           自作釉薬の試験では、良い焼きが出ても「どうやったか」が残っていなければ再現しにくくなります。ここでは、あとで同じ焼きを再現したり、違いを見比べたりするために、何を残しておくとよいかを順に説明します。ピースの形や識別番号の付け方は
           <Link href={TILE_PATH}>テストピースを作る前に決めること</Link>
+          で、焼成の記録は
+          <Link href={FIRING_PATH}>窯焼きログに残すこと</Link>
           で説明しています。
         </p>
 
