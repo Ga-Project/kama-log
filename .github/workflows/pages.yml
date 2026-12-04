@@ -50,11 +50,14 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm test
       # 公開先は <owner>.github.io/kama-log/ のサブパス。
       # basePath を渡さないと /_next/... がドメイン直下に解決され、全アセットが 404 になる。
       - run: pnpm build
         env:
           NEXT_PUBLIC_BASE_PATH: /kama-log
+      # 書き出した HTML の canonical・共有カード・構造化データを公開先の固定値と照合する。
+      - run: pnpm verify:share
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

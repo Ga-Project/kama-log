@@ -11,37 +11,39 @@
     font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
   }
   .wall {
-    height: 346px; padding: 52px 72px 0;
+    height: 416px; padding-top: 36px; text-align: center;
     border-bottom: 6px solid #798288;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='48' fill='none' stroke='%23191f23' stroke-opacity='.07'%3E%3Cpath d='M0 .5h156M0 24.5h156M39.5 0v24M117.5 0v24M.5 24v24M78.5 24v24'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='48' fill='none' stroke='%23191f23' stroke-opacity='.05'%3E%3Cpath d='M0 .5h156M0 24.5h156M39.5 0v24M117.5 0v24M.5 24v24M78.5 24v24'/%3E%3C/svg%3E");
   }
-  .name { font-size: 34px; font-weight: 700; display: flex; align-items: center; gap: 16px; }
-  .mark { width: 36px; height: 28px; border-block: 4px solid #798288; position: relative; }
-  .mark::after { content: ""; position: absolute; left: 0; right: 0; top: 8px; border-top: 4px solid #798288; }
-  h1 { font-size: 68px; line-height: 1.28; letter-spacing: -0.02em; margin-top: 28px; }
-  .chamber { height: 284px; background: #f2f5f7; padding: 26px 72px 0; }
+  .name { font-size: 40px; line-height: 48px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .mark { width: 40px; height: 30px; border-block: 4px solid #798288; position: relative; }
+  .mark::after { content: ""; position: absolute; left: 0; right: 0; top: 9px; border-top: 4px solid #798288; }
+  h1 { font-size: 68px; line-height: 1.18; letter-spacing: -0.02em; margin-top: 12px; }
+  .lead { font-size: 34px; line-height: 44px; font-weight: 700; margin-top: 12px; }
+  .chamber { height: 214px; background: #f2f5f7; padding: 24px 72px 0; }
   .shelf {
-    height: 176px; display: flex; align-items: flex-end; gap: 22px; padding: 0 30px;
+    height: 134px; display: flex; align-items: flex-end; justify-content: center; gap: 22px;
     border-inline: 8px solid #798288; border-bottom: 14px solid #798288; background: #e4e8eb;
   }
-  .tile { width: 118px; height: 142px; background: #fcfeff; border: 2px solid #798288; border-radius: 4px 4px 0 0; display: flex; flex-direction: column; }
-  .tile i { display: block; height: 100px; }
-  .tile b { font-size: 20px; line-height: 38px; text-align: center; border-top: 2px solid #cad0d5; }
-  .note { margin-left: auto; align-self: center; font-size: 27px; line-height: 1.7; color: #191f23; font-weight: 700; }
-  .meta { font-size: 23px; color: #555c61; margin-top: 22px; }
+  .tile { width: 118px; height: 120px; background: #fcfeff; border: 2px solid #798288; border-bottom: 0; border-radius: 4px 4px 0 0; }
+  .tile i { display: block; height: 80px; position: relative; font-style: normal; }
+  .tile i span {
+    position: absolute; right: 6px; bottom: 6px; font-size: 16px; line-height: 20px; font-weight: 700;
+    padding: 2px 6px; background: #fcfeff; color: #555c61; border: 2px solid #798288; border-radius: 2px;
+  }
+  .tile b { display: block; font-size: 24px; line-height: 38px; padding-left: 10px; letter-spacing: .06em; border-top: 2px solid #cad0d5; }
 </style>
 <div class="wall">
   <p class="name"><span class="mark"></span>窯ログ</p>
-  <h1>冷めた窯を、<br>あとで読み返せるように。</h1>
+  <h1>冷めた窯を、<br>あとで読み返せる<br>ように。</h1>
+  <p class="lead">テストピースと窯焼きの記録ノート</p>
 </div>
 <div class="chamber">
   <div class="shelf">
-    <div class="tile"><i style="background:#7f9a8c"></i><b>A-1</b></div>
-    <div class="tile"><i style="background:#8a7a4e"></i><b>A-2</b></div>
-    <div class="tile"><i style="background:#6d4a36"></i><b>A-3</b></div>
-    <div class="tile"><i style="background:#44606e"></i><b>A-4</b></div>
-    <p class="note">テストピースと<br>窯焼きの記録ノート</p>
+    <div class="tile"><i style="background:#7f9a8c"><span>色メモ</span></i><b>A-01</b></div>
+    <div class="tile"><i style="background:#8a7a4e"><span>色メモ</span></i><b>A-02</b></div>
+    <div class="tile"><i style="background:#6d4a36"><span>色メモ</span></i><b>A-03</b></div>
+    <div class="tile"><i style="background:#44606e"><span>色メモ</span></i><b>A-04</b></div>
   </div>
-  <p class="meta">アカウント不要 ・ 端末内保存 ・ 無料</p>
 </div>
 </html>

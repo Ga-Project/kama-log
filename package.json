@@ -8,7 +8,8 @@
     "build": "next build",
     "lint": "next lint --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "test": "node --test"
+    "test": "node --test",
+    "verify:share": "node scripts/verify-share.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",

@@ -105,3 +105,4 @@ pnpm build        # out/ に static export
 SNS などで共有したときの画像は `public/og.png`（1200×630）。元は `tools/og-source.html` で、
 作り直すときは headless Chrome に `--window-size=1200,630 --screenshot=public/og.png` を付けてこのファイルを開く。
 ページの題名・URL・画像の指定は `lib/social.mjs` の `socialMeta` を通す。
+書き出し結果は `NEXT_PUBLIC_BASE_PATH=/kama-log pnpm build && pnpm verify:share` で照合する（公開の workflow でも走る）。
