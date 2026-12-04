@@ -1,31 +1,16 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { absoluteUrl } from "../lib/site.mjs";
+import { socialMeta } from "../lib/social.mjs";
+import { DESCRIPTION, TITLE } from "../lib/home.mjs";
 import TopBar from "./components/TopBar";
 import "./globals.css";
-
-const TITLE = "窯ログ — 陶芸のテストピースと窯焼きの記録ノート";
-const DESCRIPTION =
-  "自作釉薬のテストピースと窯焼きの条件を記録して、同じ調合の結果を並べて見比べるためのノートです。配合・所見・写真・識別番号と、温度カーブ・酸化還元・棚位置を残せます。記録はこの端末のブラウザの中にだけ保存され、アカウント登録は要りません。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(absoluteUrl("/")),
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: absoluteUrl("/") },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: absoluteUrl("/"),
-    type: "website",
-    locale: "ja_JP",
-    siteName: "窯ログ",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
+  ...socialMeta({ path: "/", title: TITLE, description: DESCRIPTION }),
 };
 
 // テーマの復元をレンダリング前に済ませ、初回描画のちらつきを避ける。

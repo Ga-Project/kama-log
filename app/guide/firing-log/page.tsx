@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMeta } from "../../../lib/social.mjs";
 import { absoluteUrl } from "../../../lib/site.mjs";
 import { GUIDE_PATH, jsonLdScript } from "../../../lib/guide.mjs";
 import {
@@ -18,17 +19,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: absoluteUrl(FIRING_PATH) },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: absoluteUrl(FIRING_PATH),
-    type: "article",
-    locale: "ja_JP",
-    siteName: "窯ログ",
-  },
-  // 共有画像は用意していないので、大きな画像カードは指定しない。
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+  ...socialMeta({ path: FIRING_PATH, title: TITLE, description: DESCRIPTION, type: "article" }),
 };
 
 export default function FiringLogGuidePage() {

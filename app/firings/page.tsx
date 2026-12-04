@@ -1,16 +1,19 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { absoluteUrl } from "../../lib/site.mjs";
+import { socialMeta } from "../../lib/social.mjs";
 import FiringsView from "../components/FiringsView";
 import Disclaimer from "../components/Disclaimer";
 
+const TITLE = "焼成の記録 — 窯ログ";
+const DESCRIPTION =
+  "窯焼きの温度カーブ・酸化還元・棚位置を記録します。手で打った点がそのままカーブになります。";
+
 export const metadata: Metadata = {
-  title: "焼成の記録 — 窯ログ",
-  description:
-    "窯焼きの温度カーブ・酸化還元・棚位置を記録します。手で打った点がそのままカーブになります。",
-  // sitemap に個別に載せる経路なので、canonical もこの経路自身を指す
-  // （ルートの canonical を継承すると、全ページがトップの重複として扱われる）。
-  alternates: { canonical: absoluteUrl("/firings/") },
+  title: TITLE,
+  description: DESCRIPTION,
+  // この経路自身の canonical と共有カードを指定する（ルートの指定を継承すると、
+  // トップの重複として扱われ、共有してもトップの題名になる）。
+  ...socialMeta({ path: "/firings/", title: TITLE, description: DESCRIPTION }),
 };
 
 export default function FiringsPage() {

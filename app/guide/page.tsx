@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMeta } from "../../lib/social.mjs";
 import { absoluteUrl } from "../../lib/site.mjs";
 import {
   FAQ,
@@ -21,17 +22,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: absoluteUrl(GUIDE_PATH) },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: absoluteUrl(GUIDE_PATH),
-    type: "article",
-    locale: "ja_JP",
-    siteName: "窯ログ",
-  },
-  // 共有画像は用意していないので、大きな画像カードは指定しない。
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+  ...socialMeta({ path: GUIDE_PATH, title: TITLE, description: DESCRIPTION, type: "article" }),
 };
 
 export default function GuidePage() {

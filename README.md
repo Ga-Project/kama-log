@@ -99,3 +99,9 @@ pnpm build        # out/ に static export
 
 保存の順序は **「記録本体 → 写真」** に固定しています。逆にすると、空き容量が足りないときに
 所見まで失われます。`lib/storage.mjs` を変更するときはこの順序を崩さないでください。
+
+## 共有画像
+
+SNS などで共有したときの画像は `public/og.png`（1200×630）。元は `tools/og-source.html` で、
+作り直すときは headless Chrome に `--window-size=1200,630 --screenshot=public/og.png` を付けてこのファイルを開く。
+ページの題名・URL・画像の指定は `lib/social.mjs` の `socialMeta` を通す。

@@ -67,3 +67,8 @@ auditConfig:
 allowBuilds:
   sharp: false
   unrs-resolver: true
+
+# cross-spawn 7.0.x の引数注入（GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh）。
+# eslint 経由の開発用依存だけだが、修正版があるので除外せず引き上げる。
+overrides:
+  "cross-spawn@^7": "^7.1.0"

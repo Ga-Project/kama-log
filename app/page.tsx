@@ -1,10 +1,17 @@
 import Link from "next/link";
+import { DESCRIPTION } from "../lib/home.mjs";
+import { jsonLdScript } from "../lib/guide.mjs";
+import { buildAppJsonLd } from "../lib/social.mjs";
 import KilnHome from "./components/KilnHome";
 import Disclaimer from "./components/Disclaimer";
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(buildAppJsonLd(DESCRIPTION)) }}
+      />
       {/* 炉口。下辺の 3px がそのまま断面スタックの小口として続く＝hero と本体が同じ構造物。 */}
       <div className="hero coursing">
         <div className="hero__inner">
