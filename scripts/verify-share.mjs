@@ -1,7 +1,9 @@
 // 書き出した HTML（out/）の共有指定を、公開先の固定値と突き合わせる。
 // ソースの書き方ではなく成果物を見るので、経路の取り違えや後からの上書きも落ちる。
 // 実行: NEXT_PUBLIC_BASE_PATH=/kama-log pnpm build のあとに pnpm verify:share
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+
+import { OG_IMAGE } from "../lib/social.mjs";
 
 const ROOT = "https://ga-project.github.io/kama-log";
 const ROUTES = [
@@ -32,6 +34,17 @@ function expectOne(route, label, found, want) {
   }
 }
 
+// 書き出されたページを数え上げる。一覧と sitemap の両方に入れ忘れたページもここで落ちる。
+const pages = readdirSync(out, { recursive: true })
+  .map(String)
+  .filter((p) => p === "index.html" || p.endsWith("/index.html"))
+  .map((p) => `/${p.slice(0, -"index.html".length)}`)
+  .filter((r) => r !== "/404/" && r !== "/_not-found/")
+  .sort();
+if (JSON.stringify(pages) !== JSON.stringify([...ROUTES].sort())) {
+  errors.push(`書き出されたページが一覧と違う: ${pages.join(" ")}`);
+}
+
 const sitemap = readFileSync(new URL("sitemap.xml", out), "utf8");
 const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
 const wanted = ROUTES.map((r) => `${ROOT}${r}`).sort();
@@ -51,6 +64,13 @@ for (const route of ROUTES) {
   expectOne(route, "twitter:image", meta("twitter:image"), IMAGE);
   const title = /<title>([^<]*)<\/title>/.exec(html)?.[1];
   expectOne(route, "og:title", meta("og:title"), title);
+  expectOne(route, "twitter:title", meta("twitter:title"), title);
+  const description = meta("description")[0];
+  if (!description) errors.push(`${route} description が無い`);
+  expectOne(route, "og:description", meta("og:description"), description);
+  expectOne(route, "twitter:description", meta("twitter:description"), description);
+  expectOne(route, "og:image:alt", meta("og:image:alt"), OG_IMAGE.alt);
+  expectOne(route, "twitter:image:alt", meta("twitter:image:alt"), OG_IMAGE.alt);
 }
 
 const home = readFileSync(new URL("index.html", out), "utf8");

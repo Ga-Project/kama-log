@@ -9,7 +9,7 @@ const root = new URL("../", import.meta.url);
 
 test("socialMeta は経路自身の URL と大きな画像カードを返す", () => {
   const m = socialMeta({ path: "/compare/", title: "t", description: "d" });
-  assert.equal(m.alternates.canonical, "https://ga-project.github.io/compare/");
+  assert.equal(m.alternates.canonical, absoluteUrl("/compare/"));
   assert.equal(m.openGraph.url, absoluteUrl("/compare/"));
   assert.equal(m.openGraph.type, "website");
   assert.equal(m.openGraph.images[0].url, absoluteUrl(OG_IMAGE.path));
